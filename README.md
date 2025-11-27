@@ -201,11 +201,11 @@ GET /api/user?isActive=true
 
 You can use the following operators on any field:
 
-- `__gt`  → greater than
+- `__gt` → greater than
 - `__gte` → greater than or equal
-- `__lt`  → less than or equal
-- `__ne`  → not equal
-- `__in`  → in list (comma separated)
+- `__lt` → less than or equal
+- `__ne` → not equal
+- `__in` → in list (comma separated)
 
 Format: `field__operator=value`
 
@@ -315,12 +315,15 @@ const ProductSchema = new Schema<IProduct>(
     name: { type: String, required: true },
     price: { type: Number, required: true },
     category: { type: String },
-    inStock: { type: Boolean, default: true }
+    inStock: { type: Boolean, default: true },
   },
   { timestamps: true }
 );
 
-const Product: Model<IProduct> = mongoose.model<IProduct>("Product", ProductSchema);
+const Product: Model<IProduct> = mongoose.model<IProduct>(
+  "Product",
+  ProductSchema
+);
 
 export default Product;
 ```
@@ -355,4 +358,4 @@ npm start
 - Filters and search work on **all fields**, with rich operators.
 - No manual controllers or routes needed.
 
-Happy hacking! 🚀
+By TheAbhiPatel 🚀
